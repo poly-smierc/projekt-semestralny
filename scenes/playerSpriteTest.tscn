@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://clwrhgj8fvr8x"]
+
+[ext_resource type="PackedScene" uid="uid://d1q6voajue5ry" path="res://objects/player.tscn" id="1_42i8c"]
+[ext_resource type="Texture2D" uid="uid://b3njpthppe7g3" path="res://player_assets/idle_spritesheet.png" id="2_0b7ve"]
+[ext_resource type="Texture2D" uid="uid://cvupagfhcp4" path="res://icon.svg" id="2_4vxlh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ue4q"]
+atlas = ExtResource("2_0b7ve")
+region = Rect2(0, 0, 2048, 2048)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4fwf8"]
+atlas = ExtResource("2_0b7ve")
+region = Rect2(2048, 0, 2048, 2048)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dxymg"]
+atlas = ExtResource("2_0b7ve")
+region = Rect2(4096, 0, 2048, 2048)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k3741"]
+atlas = ExtResource("2_0b7ve")
+region = Rect2(0, 2048, 2048, 2048)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ged13"]
+atlas = ExtResource("2_0b7ve")
+region = Rect2(4096, 2048, 2048, 2048)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ad58j"]
+atlas = ExtResource("2_0b7ve")
+region = Rect2(2048, 2048, 2048, 2048)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wjyga"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ue4q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4fwf8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dxymg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k3741")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ged13")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ad58j")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="PlayerTest" type="Node2D" unique_id=1596096715]
+
+[node name="CharacterBody2D" parent="." unique_id=221005747 instance=ExtResource("1_42i8c")]
+position = Vector2(-1.1920929e-07, -1583)
+scale = Vector2(1.0000001, 1.0000001)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=340446091]
+position = Vector2(-58.999992, -6.1035156e-05)
+scale = Vector2(0.037963882, 0.03991701)
+sprite_frames = SubResource("SpriteFrames_wjyga")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=166335149]
+position = Vector2(1, -1515)
+scale = Vector2(3.9062498, 0.34374997)
+texture = ExtResource("2_4vxlh")
