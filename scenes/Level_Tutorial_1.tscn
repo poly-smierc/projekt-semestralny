@@ -6,6 +6,10 @@
 [ext_resource type="Texture2D" uid="uid://cbk47dmg34pbp" path="res://LevelArt/SwirlIceCream.png" id="4_i043a"]
 [ext_resource type="Texture2D" uid="uid://chbedecsj63gf" path="res://LevelArt/Macaron.png" id="5_1n1e5"]
 [ext_resource type="Texture2D" uid="uid://b4uxkmw0ghjsp" path="res://LevelArt/ChocolateWafelRoll.png" id="6_1q4of"]
+[ext_resource type="Script" uid="uid://oepd7f2cwvhr" path="res://scripts/rain_connector.gd" id="7_3haj1"]
+[ext_resource type="Script" uid="uid://b4ml6h3vqg6qe" path="res://scripts/rain.gd" id="8_gefce"]
+[ext_resource type="PackedScene" uid="uid://clpk0ulyy63a8" path="res://objects/rain_particles.tscn" id="9_oxkdd"]
+[ext_resource type="PackedScene" uid="uid://dwnmdnmc7w18w" path="res://objects/ui_rain_timer.tscn" id="10_no1w7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yomkf"]
 size = Vector2(174, 127)
@@ -1024,3 +1028,29 @@ z_index = 6
 position = Vector2(45, -17)
 texture = ExtResource("4_i043a")
 metadata/_edit_lock_ = true
+
+[node name="RainConnector" type="Node" parent="." unique_id=107501034 node_paths=PackedStringArray("rain", "particles", "ui_rain_timer")]
+script = ExtResource("7_3haj1")
+rain = NodePath("../Rain")
+particles = NodePath("../GPUParticles2D")
+ui_rain_timer = NodePath("../CanvasLayer/UIRainTimer")
+metadata/_custom_type_script = "uid://oepd7f2cwvhr"
+
+[node name="Rain" type="Timer" parent="." unique_id=203954612]
+autostart = true
+script = ExtResource("8_gefce")
+rain_time = 10
+calm_time = 20
+start_with_rain = true
+metadata/_custom_type_script = "uid://b4ml6h3vqg6qe"
+
+[node name="GPUParticles2D" parent="." unique_id=1882154822 instance=ExtResource("9_oxkdd")]
+position = Vector2(-1016, -945)
+scale = Vector2(2, 2)
+emitting = false
+lifetime = 3.19
+visibility_rect = Rect2(-900, -500, 2500, 2000)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=614613100]
+
+[node name="UIRainTimer" parent="CanvasLayer" unique_id=2071219677 instance=ExtResource("10_no1w7")]
