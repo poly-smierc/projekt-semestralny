@@ -1,0 +1,22 @@
+extends Node
+class_name RainConnector
+
+@export var rain : Rain
+@export var particles : GPUParticles2D
+@export var ui_rain_timer : Control
+
+func _ready() -> void:
+	assert(rain, "Rain musn't be null")
+	assert(particles, "Particles musn't be null")
+	assert(ui_rain_timer, "UI musn't be null")
+	await get_tree().process_frame
+	rain.state_updated.connect(_on_rain_state_updated)
+	rain.state_updated.connect(ui_rain_timer._on_rain_state_updated)
+	rain.tick_updated.connect(ui_rain_timer._on_rain_tick)
+	_on_rain_state_updated(rain.current_state)
+	
+func _on_rain_state_updated(new_state: Rain.RainState):
+	if new_state==Rain.RainState.RAINY:
+		particles.emitting = true
+	elif new_state==Rain.RainState.CALM:
+		particles.emitting = false
