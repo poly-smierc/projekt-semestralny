@@ -1,0 +1,93 @@
+extends CanvasLayer
+
+@onready var pause_button : Button = $PauseButton
+@onready var pause_menu : Panel = $PauseMenu
+@onready var win_panel : Panel = $WinPanel
+@onready var lose_panel : Panel = $LosePanel
+@onready var level_panel : Panel = $LevelSelect
+
+enum UI_State {Gameplay,Pause,Win,Lose,LevelSelect}
+
+var current_state : UI_State = UI_State.Gameplay
+
+func win_triggered() -> void:
+	change_state(UI_State.Win)
+
+func lose_triggered() -> void:
+	change_state(UI_State.Lose)
+
+func _ready() -> void:
+	_close_windows()
+
+func _process(delta: float) -> void:
+	if !Input.is_action_just_pressed("escape"):
+		return
+	if current_state==UI_State.Gameplay:
+		change_state(UI_State.Pause)
+	elif current_state==UI_State.Pause:
+		change_state(UI_State.Gameplay)
+
+func change_state(new_state : UI_State) -> void:
+	_close_gui(current_state)
+	current_state = new_state
+	if new_state == UI_State.Gameplay:
+		get_tree().paused = false
+	else:
+		get_tree().paused = true
+	_open_gui(new_state)
+
+func _close_gui(for_state : UI_State) -> void:
+	match for_state:
+		UI_State.Gameplay:
+			pause_button.visible = false
+		UI_State.Pause:
+			pause_menu.visible = false
+		UI_State.Win:
+			win_panel.visible = false
+		UI_State.Lose:
+			lose_panel.visible = false
+		UI_State.LevelSelect:
+			lose_panel.visible = false
+
+func _open_gui(for_state : UI_State) -> void:
+	match for_state: 
+		UI_State.Gameplay:
+			pause_button.visible = true
+		UI_State.Pause:
+			pause_menu.visible = true
+		UI_State.Win:
+			win_panel.visible = true
+		UI_State.Lose:
+			lose_panel.visible = true
+		UI_State.LevelSelect:
+			lose_panel.visible = true
+
+func _close_windows() -> void:
+	pause_menu.visible = false
+	pause_button.visible = true
+	lose_panel.visible = false
+	win_panel.visible = false
+	level_panel.visible=false
+
+func _on_pause_button_pressed() -> void:
+	print("pause")
+	change_state(UI_State.Pause)
+
+
+func _on_resume_button_pressed() -> void:
+	print("resume")
+	change_state(UI_State.Gameplay)
+
+
+func _on_retry_button_pressed() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+
+
+func _on_return_button_pressed() -> void:
+	change_state(UI_State.LevelSelect)
+
+
+func _on_back_button_pressed() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
