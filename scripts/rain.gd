@@ -42,8 +42,6 @@ func _ready() -> void:
 	timeout.connect(_timer_tick)
 	if start_with_rain:
 		push_warning("start_with_rain is set to true!")
-		
-	state_updated.emit(current_state)
 	
 
 # Purpose: Process every tick of a timer
