@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://b4ml6h3vqg6qe" path="res://scripts/rain.gd" id="4_8ut53"]
 [ext_resource type="PackedScene" uid="uid://clpk0ulyy63a8" path="res://objects/rain_particles.tscn" id="5_2ue4q"]
 [ext_resource type="Script" uid="uid://oepd7f2cwvhr" path="res://scripts/rain_connector.gd" id="6_4fwf8"]
+[ext_resource type="PackedScene" uid="uid://dwnmdnmc7w18w" path="res://objects/ui_rain_timer.tscn" id="7_dxymg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_75q7c"]
 size = Vector2(500, 40)
@@ -15,10 +16,11 @@ polygon = PackedVector2Array(-251, -16, 253, -16, 253, 24, -251, 24)
 
 [node name="Node2D" type="Node2D" unique_id=1347060040]
 
-[node name="RainConnector" type="Node" parent="." unique_id=1823117445 node_paths=PackedStringArray("rain", "particles")]
+[node name="RainConnector" type="Node" parent="." unique_id=1823117445 node_paths=PackedStringArray("rain", "particles", "ui_rain_timer")]
 script = ExtResource("6_4fwf8")
 rain = NodePath("../Rain")
 particles = NodePath("../GPUParticles2D")
+ui_rain_timer = NodePath("../CanvasLayer/UIRainTimer")
 metadata/_custom_type_script = "uid://oepd7f2cwvhr"
 
 [node name="GPUParticles2D" parent="." unique_id=1882154822 instance=ExtResource("5_2ue4q")]
@@ -79,6 +81,10 @@ position = Vector2(0, -1583)
 script = ExtResource("3_6p80c")
 bounds_rect = Rect2(-300, -1900, 1450, 2000)
 player = NodePath("../CharacterBody2D")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1551105514]
+
+[node name="UIRainTimer" parent="CanvasLayer" unique_id=2071219677 instance=ExtResource("7_dxymg")]
 
 [node name="Rain" type="Timer" parent="." unique_id=170687627]
 autostart = true

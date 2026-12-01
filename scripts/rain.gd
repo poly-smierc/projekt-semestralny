@@ -48,9 +48,6 @@ func _ready() -> void:
 
 # Purpose: Process every tick of a timer
 func _timer_tick() -> void:
-	time_to_state_switch-=1
-	tick_updated.emit(time_to_state_switch)
-	
 	if current_state==RainState.CALM:
 		_calm_state()
 	elif current_state==RainState.RAINY:
@@ -59,6 +56,9 @@ func _timer_tick() -> void:
 	if time_to_state_switch<=0:
 		_handle_state_switch()
 		state_updated.emit(current_state)
+	else:
+		time_to_state_switch-=1
+	tick_updated.emit(time_to_state_switch)
 
 
 # Purpose: Logic for calm state
