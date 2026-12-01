@@ -1,20 +1,22 @@
 [gd_scene format=3 uid="uid://dren837x70obv"]
 
 [ext_resource type="Script" uid="uid://chcspfn32duai" path="res://scripts/item.gd" id="1_s8enn"]
-[ext_resource type="Texture2D" uid="uid://cvupagfhcp4" path="res://icon.svg" id="2_6muww"]
+[ext_resource type="Texture2D" uid="uid://vi2nydw0fj1j" path="res://LevelArt/SugarCotton.png" id="2_nfg8c"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_j7ayq"]
-radius = 20.0
+radius = 17.029387
 
 [node name="Item" type="Area2D" unique_id=2138255242 groups=["Items"]]
 script = ExtResource("1_s8enn")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=511642159]
-rotation = 2.1101031
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("2_6muww")
+position = Vector2(2, 4)
+rotation = -0.061682347
+scale = Vector2(0.075753495, 0.08489029)
+texture = ExtResource("2_nfg8c")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1545743505]
+position = Vector2(2, -1)
 shape = SubResource("CircleShape2D_j7ayq")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

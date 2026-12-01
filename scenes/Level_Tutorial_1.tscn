@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://b4ml6h3vqg6qe" path="res://scripts/rain.gd" id="8_gefce"]
 [ext_resource type="PackedScene" uid="uid://clpk0ulyy63a8" path="res://objects/rain_particles.tscn" id="9_oxkdd"]
 [ext_resource type="PackedScene" uid="uid://dwnmdnmc7w18w" path="res://objects/ui_rain_timer.tscn" id="10_no1w7"]
+[ext_resource type="PackedScene" uid="uid://c7cibe708gsaw" path="res://objects/house.tscn" id="11_oxkdd"]
+[ext_resource type="PackedScene" uid="uid://dren837x70obv" path="res://objects/item.tscn" id="12_no1w7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yomkf"]
 size = Vector2(174, 127)
@@ -27,6 +29,15 @@ height = 116.0
 
 [node name="LevelTutorial1" type="Node2D" unique_id=810206318]
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2035661894]
+z_index = -7
+offset_left = -5884.0
+offset_top = -2807.0
+offset_right = 6087.0
+offset_bottom = 2456.0
+color = Color(0, 0.63529414, 0.9098039, 1)
+metadata/_edit_lock_ = true
+
 [node name="Bounds" type="Node2D" parent="." unique_id=1491388174 node_paths=PackedStringArray("player")]
 position = Vector2(-17, -54)
 script = ExtResource("1_acoje")
@@ -35,7 +46,7 @@ player = NodePath("../CharacterBody2D")
 metadata/_custom_type_script = "uid://oh87q53b20l8"
 
 [node name="CharacterBody2D" parent="." unique_id=221005747 instance=ExtResource("2_i043a")]
-z_index = 1
+z_index = 2
 position = Vector2(-447, -51)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=457856296]
@@ -64,14 +75,6 @@ metadata/_edit_lock_ = true
 z_index = 6
 position = Vector2(15, -38)
 texture = ExtResource("3_1n1e5")
-metadata/_edit_lock_ = true
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=2035661894]
-offset_left = -5884.0
-offset_top = -2807.0
-offset_right = 6087.0
-offset_bottom = 2456.0
-color = Color(0, 0.63529414, 0.9098039, 1)
 metadata/_edit_lock_ = true
 
 [node name="Kremowka" type="StaticBody2D" parent="." unique_id=1186597753]
@@ -1054,3 +1057,16 @@ visibility_rect = Rect2(-900, -500, 2500, 2000)
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=614613100]
 
 [node name="UIRainTimer" parent="CanvasLayer" unique_id=2071219677 instance=ExtResource("10_no1w7")]
+
+[node name="House" parent="." unique_id=293326323 instance=ExtResource("11_oxkdd")]
+z_index = 3
+position = Vector2(-446, -41)
+
+[node name="Item" parent="." unique_id=2138255242 instance=ExtResource("12_no1w7")]
+position = Vector2(95, -32)
+
+[node name="Item2" parent="." unique_id=2098521468 instance=ExtResource("12_no1w7")]
+position = Vector2(-640, -207)
+
+[node name="Item3" parent="." unique_id=1187083569 instance=ExtResource("12_no1w7")]
+position = Vector2(-637, -613)
