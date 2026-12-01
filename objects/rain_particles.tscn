@@ -71,6 +71,7 @@ visibility_rect = Rect2(-900, -500, 1800, 800)
 process_material = SubResource("ParticleProcessMaterial_75q7c")
 
 [node name="Ripple" type="GPUParticles2D" parent="." unique_id=2031340878]
+emitting = false
 amount = 50
 lifetime = 0.5
 explosiveness = 1.0
