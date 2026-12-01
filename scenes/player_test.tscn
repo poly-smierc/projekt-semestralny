@@ -5,11 +5,25 @@
 [ext_resource type="Script" uid="uid://oh87q53b20l8" path="res://scripts/bounds.gd" id="3_6p80c"]
 [ext_resource type="Script" uid="uid://b4ml6h3vqg6qe" path="res://scripts/rain.gd" id="4_8ut53"]
 [ext_resource type="PackedScene" uid="uid://clpk0ulyy63a8" path="res://objects/rain_particles.tscn" id="5_2ue4q"]
+[ext_resource type="Script" uid="uid://oepd7f2cwvhr" path="res://scripts/rain_connector.gd" id="6_4fwf8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_75q7c"]
 size = Vector2(500, 40)
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_75q7c"]
+polygon = PackedVector2Array(-251, -16, 253, -16, 253, 24, -251, 24)
+
 [node name="Node2D" type="Node2D" unique_id=1347060040]
+
+[node name="RainConnector" type="Node" parent="." unique_id=1823117445 node_paths=PackedStringArray("rain", "particles")]
+script = ExtResource("6_4fwf8")
+rain = NodePath("../Rain")
+particles = NodePath("../GPUParticles2D")
+metadata/_custom_type_script = "uid://oepd7f2cwvhr"
+
+[node name="GPUParticles2D" parent="." unique_id=1882154822 instance=ExtResource("5_2ue4q")]
+position = Vector2(432, -136)
+emitting = false
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1710119076]
 position = Vector2(-42, 54)
@@ -33,8 +47,11 @@ position = Vector2(-9.596348e-06, 0.9999981)
 scale = Vector2(3.9062498, 0.34374997)
 texture = ExtResource("1_fdpfy")
 
+[node name="LightOccluder2D" type="LightOccluder2D" parent="StaticBody2D3" unique_id=1285596779]
+occluder = SubResource("OccluderPolygon2D_75q7c")
+
 [node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=1190313217]
-position = Vector2(859, -47)
+position = Vector2(1088, 48)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=345995246]
 shape = SubResource("RectangleShape2D_75q7c")
@@ -72,6 +89,3 @@ rain_time_increase = 1.2
 calm_time_decrease = 0.9
 start_with_rain = true
 metadata/_custom_type_script = "uid://b4ml6h3vqg6qe"
-
-[node name="GPUParticles2D" parent="." unique_id=1882154822 instance=ExtResource("5_2ue4q")]
-position = Vector2(432, -136)

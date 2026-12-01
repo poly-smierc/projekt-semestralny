@@ -12,8 +12,8 @@ _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Curve" id="Curve_2ue4q"]
-_limits = [0.0, 30.0, 0.0, 1.0]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.48913038, 30), 0.0, 0.0, 0, 0]
+_limits = [0.0, 20.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.4963768, 20), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Curve" id="Curve_4fwf8"]
@@ -40,9 +40,38 @@ scale_min = 2.0
 scale_max = 2.0
 scale_curve = SubResource("CurveXYZTexture_gte3l")
 alpha_curve = SubResource("CurveTexture_rgyju")
+collision_mode = 2
+sub_emitter_mode = 3
+sub_emitter_amount_at_collision = 1
+
+[sub_resource type="Gradient" id="Gradient_0um6t"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rgyju"]
+gradient = SubResource("Gradient_0um6t")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gte3l"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+initial_velocity_min = 70.0
+initial_velocity_max = 80.0
+gravity = Vector3(0, 196, 0)
+damping_min = 1.0
+damping_max = 1.0
+scale_min = 2.0
+scale_max = 2.0
+color_ramp = SubResource("GradientTexture1D_rgyju")
 
 [node name="GPUParticles2D" type="GPUParticles2D" unique_id=1882154822]
 amount = 750
+sub_emitter = NodePath("Ripple")
 lifetime = 2.0
+collision_base_size = 65.0
 visibility_rect = Rect2(-900, -500, 1800, 800)
 process_material = SubResource("ParticleProcessMaterial_75q7c")
+
+[node name="Ripple" type="GPUParticles2D" parent="." unique_id=2031340878]
+amount = 50
+lifetime = 0.5
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_gte3l")

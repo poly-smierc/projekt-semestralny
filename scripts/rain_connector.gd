@@ -1,0 +1,19 @@
+extends Node
+class_name RainConnector
+
+@export var rain : Rain
+@export var particles : GPUParticles2D
+@export var ui_rain_timer : Control
+
+func _ready() -> void:
+	assert(rain, "Rain musn't be null")
+	assert(particles, "Particles musn't be null")
+	# TODO: add UI assertion
+	# assert(ui)
+	rain.state_updated.connect(_on_rain_state_updated)
+	
+func _on_rain_state_updated(new_state: Rain.RainState):
+	if new_state==Rain.RainState.RAINY:
+		particles.emitting = true
+	elif new_state==Rain.RainState.CALM:
+		particles.emitting = false
