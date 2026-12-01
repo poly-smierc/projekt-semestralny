@@ -77,7 +77,7 @@ func _handle_state_switch() -> void:
 	if current_state==RainState.CALM:
 		current_state = RainState.RAINY
 		difficulty+=1
-		time_to_state_switch = rain_time*(rain_time_increase**difficulty)
+		time_to_state_switch = ceil(rain_time*(rain_time_increase**difficulty))
 	elif current_state==RainState.RAINY:
 		current_state = RainState.CALM
-		time_to_state_switch = calm_time*(calm_time_decrease**difficulty)
+		time_to_state_switch = ceil(calm_time*(calm_time_decrease**difficulty))
