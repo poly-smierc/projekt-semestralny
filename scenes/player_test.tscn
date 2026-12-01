@@ -3,11 +3,29 @@
 [ext_resource type="Texture2D" uid="uid://cvupagfhcp4" path="res://icon.svg" id="1_fdpfy"]
 [ext_resource type="PackedScene" uid="uid://d1q6voajue5ry" path="res://objects/player.tscn" id="2_fdpfy"]
 [ext_resource type="Script" uid="uid://oh87q53b20l8" path="res://scripts/bounds.gd" id="3_6p80c"]
+[ext_resource type="Script" uid="uid://b4ml6h3vqg6qe" path="res://scripts/rain.gd" id="4_8ut53"]
+[ext_resource type="PackedScene" uid="uid://clpk0ulyy63a8" path="res://objects/rain_particles.tscn" id="5_2ue4q"]
+[ext_resource type="Script" uid="uid://oepd7f2cwvhr" path="res://scripts/rain_connector.gd" id="6_4fwf8"]
+[ext_resource type="PackedScene" uid="uid://dwnmdnmc7w18w" path="res://objects/ui_rain_timer.tscn" id="7_dxymg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_75q7c"]
 size = Vector2(500, 40)
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_75q7c"]
+polygon = PackedVector2Array(-251, -16, 253, -16, 253, 24, -251, 24)
+
 [node name="Node2D" type="Node2D" unique_id=1347060040]
+
+[node name="RainConnector" type="Node" parent="." unique_id=1823117445 node_paths=PackedStringArray("rain", "particles", "ui_rain_timer")]
+script = ExtResource("6_4fwf8")
+rain = NodePath("../Rain")
+particles = NodePath("../GPUParticles2D")
+ui_rain_timer = NodePath("../CanvasLayer/UIRainTimer")
+metadata/_custom_type_script = "uid://oepd7f2cwvhr"
+
+[node name="GPUParticles2D" parent="." unique_id=1882154822 instance=ExtResource("5_2ue4q")]
+position = Vector2(432, -136)
+emitting = false
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1710119076]
 position = Vector2(-42, 54)
@@ -31,8 +49,11 @@ position = Vector2(-9.596348e-06, 0.9999981)
 scale = Vector2(3.9062498, 0.34374997)
 texture = ExtResource("1_fdpfy")
 
+[node name="LightOccluder2D" type="LightOccluder2D" parent="StaticBody2D3" unique_id=1285596779]
+occluder = SubResource("OccluderPolygon2D_75q7c")
+
 [node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=1190313217]
-position = Vector2(859, -47)
+position = Vector2(1088, 48)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=345995246]
 shape = SubResource("RectangleShape2D_75q7c")
@@ -60,3 +81,17 @@ position = Vector2(0, -1583)
 script = ExtResource("3_6p80c")
 bounds_rect = Rect2(-300, -1900, 1450, 2000)
 player = NodePath("../CharacterBody2D")
+
+[node name="Rain" type="Timer" parent="." unique_id=170687627]
+autostart = true
+script = ExtResource("4_8ut53")
+rain_time = 10
+calm_time = 10
+rain_time_increase = 1.2
+calm_time_decrease = 0.9
+start_with_rain = true
+metadata/_custom_type_script = "uid://b4ml6h3vqg6qe"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1551105514]
+
+[node name="UIRainTimer" parent="CanvasLayer" unique_id=2071219677 instance=ExtResource("7_dxymg")]
