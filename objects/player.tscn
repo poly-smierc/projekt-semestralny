@@ -16,10 +16,11 @@ camera = NodePath("Camera2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=111814278]
 position = Vector2(0, -0.037)
+scale = Vector2(0.35, 0.35)
 texture = ExtResource("2_uxov2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1637731608]
-position = Vector2(-0.5, -1)
+scale = Vector2(0.35, 0.35)
 shape = SubResource("RectangleShape2D_gte3l")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1733931566]

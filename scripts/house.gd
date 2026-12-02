@@ -2,7 +2,7 @@ extends Area2D
 
 
 @export var max_health : int = 100
-var health: int
+@export var health: int
 var first_bracket : int 
 var second_bracket : int
 var last_bracket : int
