@@ -16,6 +16,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yomkf"]
 size = Vector2(174, 127)
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_oxkdd"]
+polygon = PackedVector2Array(-580, -62, 1020, -62, 68, 26, -60, 26)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ym62p"]
 size = Vector2(78, 364)
 
@@ -48,6 +51,12 @@ metadata/_custom_type_script = "uid://oh87q53b20l8"
 [node name="CharacterBody2D" parent="." unique_id=221005747 instance=ExtResource("2_i043a")]
 z_index = 2
 position = Vector2(-447, -51)
+
+[node name="GPUParticles2D" parent="CharacterBody2D" unique_id=1882154822 instance=ExtResource("9_oxkdd")]
+z_index = 10
+position = Vector2(-1, -141)
+lifetime = 3.19
+visibility_rect = Rect2(-900, -500, 1800, 2000)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=457856296]
 position = Vector2(194, 62)
@@ -146,6 +155,9 @@ z_index = 6
 position = Vector2(15, -38)
 texture = ExtResource("3_1n1e5")
 metadata/_edit_lock_ = true
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Kremowka5" unique_id=1260159780]
+occluder = SubResource("OccluderPolygon2D_oxkdd")
 
 [node name="Kremowka6" type="StaticBody2D" parent="." unique_id=810638055]
 position = Vector2(-904, 62)
@@ -1035,7 +1047,7 @@ metadata/_edit_lock_ = true
 [node name="RainConnector" type="Node" parent="." unique_id=107501034 node_paths=PackedStringArray("rain", "particles", "ui_rain_timer")]
 script = ExtResource("7_3haj1")
 rain = NodePath("../Rain")
-particles = NodePath("../GPUParticles2D")
+particles = NodePath("../CharacterBody2D/GPUParticles2D")
 ui_rain_timer = NodePath("../CanvasLayer/UIRainTimer")
 metadata/_custom_type_script = "uid://oepd7f2cwvhr"
 
@@ -1046,13 +1058,6 @@ rain_time = 10
 calm_time = 20
 start_with_rain = true
 metadata/_custom_type_script = "uid://b4ml6h3vqg6qe"
-
-[node name="GPUParticles2D" parent="." unique_id=1882154822 instance=ExtResource("9_oxkdd")]
-position = Vector2(-1016, -945)
-scale = Vector2(2, 2)
-emitting = false
-lifetime = 3.19
-visibility_rect = Rect2(-900, -500, 2500, 2000)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=614613100]
 

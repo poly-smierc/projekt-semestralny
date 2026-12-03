@@ -29,7 +29,7 @@ curve_z = SubResource("Curve_4fwf8")
 particle_flag_disable_z = true
 emission_shape_offset = Vector3(0, -500, 0)
 emission_shape = 3
-emission_box_extents = Vector3(900, 1, 1)
+emission_box_extents = Vector3(500, 1, 1)
 angle_min = -1.9999893
 angle_max = 2.0000107
 direction = Vector3(0, -1, 0)
@@ -63,11 +63,11 @@ scale_max = 2.0
 color_ramp = SubResource("GradientTexture1D_rgyju")
 
 [node name="GPUParticles2D" type="GPUParticles2D" unique_id=1882154822]
-amount = 750
+amount = 250
 sub_emitter = NodePath("Ripple")
-lifetime = 2.0
+lifetime = 1.5
 collision_base_size = 65.0
-visibility_rect = Rect2(-900, -500, 1800, 800)
+visibility_rect = Rect2(-500, -500, 1000, 800)
 process_material = SubResource("ParticleProcessMaterial_75q7c")
 
 [node name="Ripple" type="GPUParticles2D" parent="." unique_id=2031340878]
