@@ -23,8 +23,8 @@ func _on_back_button_pressed() -> void:
 
 
 func _on_level_1_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/player_test.tscn")
+	get_tree().change_scene_to_file("res://scenes/Level_Tutorial_1.tscn")
 
 
 func _on_level_2_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/Level_Tutorial_1.tscn")
+	pass

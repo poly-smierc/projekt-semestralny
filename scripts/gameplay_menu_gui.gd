@@ -47,7 +47,7 @@ func _close_gui(for_state : UI_State) -> void:
 		UI_State.Lose:
 			lose_panel.visible = false
 		UI_State.LevelSelect:
-			lose_panel.visible = false
+			level_panel.visible = false
 
 func _open_gui(for_state : UI_State) -> void:
 	match for_state: 
@@ -60,7 +60,7 @@ func _open_gui(for_state : UI_State) -> void:
 		UI_State.Lose:
 			lose_panel.visible = true
 		UI_State.LevelSelect:
-			lose_panel.visible = true
+			level_panel.visible = true
 
 func _close_windows() -> void:
 	pause_menu.visible = false
@@ -91,3 +91,8 @@ func _on_return_button_pressed() -> void:
 func _on_back_button_pressed() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://scenes/main.tscn")
+
+
+func _on_level_1_button_pressed() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/Level_Tutorial_1.tscn")

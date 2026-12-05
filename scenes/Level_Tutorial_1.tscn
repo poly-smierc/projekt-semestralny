@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://oepd7f2cwvhr" path="res://scripts/rain_connector.gd" id="7_3haj1"]
 [ext_resource type="Script" uid="uid://b4ml6h3vqg6qe" path="res://scripts/rain.gd" id="8_gefce"]
 [ext_resource type="PackedScene" uid="uid://clpk0ulyy63a8" path="res://objects/rain_particles.tscn" id="9_oxkdd"]
+[ext_resource type="PackedScene" uid="uid://c2ln3n5v2415x" path="res://objects/gameplay_menu_gui.tscn" id="10_e7f1u"]
 [ext_resource type="PackedScene" uid="uid://dwnmdnmc7w18w" path="res://objects/ui_rain_timer.tscn" id="10_no1w7"]
 [ext_resource type="PackedScene" uid="uid://c7cibe708gsaw" path="res://objects/house.tscn" id="11_oxkdd"]
 [ext_resource type="PackedScene" uid="uid://dren837x70obv" path="res://objects/item.tscn" id="12_no1w7"]
@@ -1053,6 +1054,8 @@ scale = Vector2(2, 2)
 emitting = false
 lifetime = 3.19
 visibility_rect = Rect2(-900, -500, 2500, 2000)
+
+[node name="Gameplay_Menu_GuI" parent="." unique_id=644125311 instance=ExtResource("10_e7f1u")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=614613100]
 
