@@ -1043,8 +1043,6 @@ metadata/_custom_type_script = "uid://oepd7f2cwvhr"
 [node name="Rain" type="Timer" parent="." unique_id=203954612]
 autostart = true
 script = ExtResource("8_gefce")
-rain_time = 10
-calm_time = 20
 start_with_rain = true
 metadata/_custom_type_script = "uid://b4ml6h3vqg6qe"
 

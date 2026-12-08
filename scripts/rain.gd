@@ -3,20 +3,17 @@ class_name Rain
 
 const DEFAULT_WAIT_TIME = 1.0
 
-## Influences damage and simmilar things
-@export var difficulty := 0
 ## Damage dealt every second by the rain
 @export var damage := 1
-## The timespan with rain damage
-@export var rain_time := 30
-## The timespan without rain damage
-@export var calm_time := 60
-## Increase in damage by every difficulty level
-@export_range(1.0, 2.0, 0.01) var damage_increase := 1.0
-## Increase in rain time by every difficulty level
-@export_range(1.0, 2.0, 0.01) var rain_time_increase := 1.0
-## Decrease in calm time by every difficulty level
-@export_range(0.0, 1.0, 0.01) var calm_time_decrease := 1.0
+
+## Array of intervals of each rain state (by default it starts
+## in [enum Rain.RainState.CALM], unless [member Rain.start_with_rain] 
+## is set to true)
+@export var rain_times := [
+	60,
+	60
+]
+
 ## Debug option to start with rainy state (should be set to false)
 @export var start_with_rain := false
 
@@ -27,21 +24,28 @@ enum RainState {
 
 var time_to_state_switch : float
 var current_state : RainState
+var current_phase := 0
 
 signal tick_updated(time: int)
 signal calm_tick
 signal rain_tick
 signal state_updated(new_state: RainState)
+signal rain_ended
 
 func _ready() -> void:
 	# Ignore the wait time and one shot settings
+	assert(len(rain_times)!=0, "There must be at least one rain phase")
+	for i in rain_times:
+		assert(i>0, "%d cannot be a rain time value" % i)
+	
 	wait_time = DEFAULT_WAIT_TIME
 	one_shot = false
-	time_to_state_switch = rain_time if start_with_rain else calm_time
+	time_to_state_switch = rain_times[current_phase]
 	current_state = RainState.RAINY if start_with_rain else RainState.CALM
 	timeout.connect(_timer_tick)
 	if start_with_rain:
 		push_warning("start_with_rain is set to true!")
+	
 	
 
 # Purpose: Process every tick of a timer
@@ -69,15 +73,20 @@ func _rainy_state() -> void:
 	rain_tick.emit()
 	var health_components := get_tree().get_nodes_in_group("health")
 	for component : HealthComponent in health_components:
-		component.take_damage(floori(damage*(damage_increase**difficulty)))
+		component.take_damage(damage)
 		
 
 # Purpose: Handle state switches
 func _handle_state_switch() -> void:
 	if current_state==RainState.CALM:
 		current_state = RainState.RAINY
-		difficulty+=1
-		time_to_state_switch = ceil(rain_time*(rain_time_increase**difficulty))
 	elif current_state==RainState.RAINY:
 		current_state = RainState.CALM
-		time_to_state_switch = ceil(calm_time*(calm_time_decrease**difficulty))
+		
+	current_phase+=1
+	if current_phase>=len(rain_times):
+		stop()
+		rain_ended.emit()
+	else:
+		time_to_state_switch = rain_times[current_phase]
+	
