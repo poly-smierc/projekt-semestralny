@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dwnmdnmc7w18w"]
 
-[ext_resource type="Script" uid="uid://gnkt1cjo2h81" path="res://ui_rain_timer.gd" id="1_vyf5w"]
+[ext_resource type="Script" uid="uid://gnkt1cjo2h81" path="res://scripts/ui_rain_timer.gd" id="1_vyf5w"]
 
 [node name="UIRainTimer" type="Control" unique_id=2071219677]
 layout_mode = 3
