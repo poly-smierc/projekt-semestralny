@@ -4,6 +4,7 @@ class_name RainConnector
 @export var rain : Rain
 @export var particles : GPUParticles2D
 @export var ui_rain_timer : Control
+@export var sky_shader_controller : SkyShaderController
 
 func _ready() -> void:
 	assert(rain, "Rain musn't be null")
@@ -14,6 +15,9 @@ func _ready() -> void:
 	rain.state_updated.connect(_on_rain_state_updated)
 	rain.state_updated.connect(ui_rain_timer._on_rain_state_updated)
 	rain.tick_updated.connect(ui_rain_timer._on_rain_tick)
+	
+	if sky_shader_controller:
+		rain.state_updated.connect(sky_shader_controller._on_rain_change_state)
 	
 	# HACK: not proud of this in any way but fuck it, i want pretty text
 	rain.state_updated.emit(rain.current_state)

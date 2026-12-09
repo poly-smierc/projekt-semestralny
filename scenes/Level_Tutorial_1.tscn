@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://oh87q53b20l8" path="res://scripts/bounds.gd" id="1_acoje"]
 [ext_resource type="Shader" uid="uid://b5kdgouk1p0s3" path="res://shaders/sky.gdshader" id="1_e7f1u"]
+[ext_resource type="Script" uid="uid://cif3jymnq1nu4" path="res://scripts/sky_shader_controller.gd" id="2_ad3xr"]
 [ext_resource type="PackedScene" uid="uid://d1q6voajue5ry" path="res://objects/player.tscn" id="2_i043a"]
 [ext_resource type="Texture2D" uid="uid://djeth3x6j8phy" path="res://LevelArt/Fondant.png" id="3_1n1e5"]
 [ext_resource type="Texture2D" uid="uid://cbk47dmg34pbp" path="res://LevelArt/SwirlIceCream.png" id="4_i043a"]
@@ -46,6 +47,9 @@ offset_right = 6087.0
 offset_bottom = 2456.0
 color = Color(0, 0.6999998, 1, 1)
 metadata/_edit_lock_ = true
+
+[node name="SkyShaderController" type="Node" parent="ColorRect" unique_id=1745125892]
+script = ExtResource("2_ad3xr")
 
 [node name="Bounds" type="Node2D" parent="." unique_id=1491388174 node_paths=PackedStringArray("player")]
 position = Vector2(-17, -54)
@@ -1041,11 +1045,12 @@ position = Vector2(45, -17)
 texture = ExtResource("4_i043a")
 metadata/_edit_lock_ = true
 
-[node name="RainConnector" type="Node" parent="." unique_id=107501034 node_paths=PackedStringArray("rain", "particles", "ui_rain_timer")]
+[node name="RainConnector" type="Node" parent="." unique_id=107501034 node_paths=PackedStringArray("rain", "particles", "ui_rain_timer", "sky_shader_controller")]
 script = ExtResource("7_3haj1")
 rain = NodePath("../Rain")
 particles = NodePath("../GPUParticles2D")
 ui_rain_timer = NodePath("../CanvasLayer/UIRainTimer")
+sky_shader_controller = NodePath("../ColorRect/SkyShaderController")
 metadata/_custom_type_script = "uid://oepd7f2cwvhr"
 
 [node name="Rain" type="Timer" parent="." unique_id=203954612]
