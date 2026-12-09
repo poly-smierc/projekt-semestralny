@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bvr4op8betauu"]
 
 [ext_resource type="Script" uid="uid://oh87q53b20l8" path="res://scripts/bounds.gd" id="1_acoje"]
+[ext_resource type="Shader" uid="uid://b5kdgouk1p0s3" path="res://shaders/sky.gdshader" id="1_e7f1u"]
 [ext_resource type="PackedScene" uid="uid://d1q6voajue5ry" path="res://objects/player.tscn" id="2_i043a"]
 [ext_resource type="Texture2D" uid="uid://djeth3x6j8phy" path="res://LevelArt/Fondant.png" id="3_1n1e5"]
 [ext_resource type="Texture2D" uid="uid://cbk47dmg34pbp" path="res://LevelArt/SwirlIceCream.png" id="4_i043a"]
@@ -13,6 +14,12 @@
 [ext_resource type="PackedScene" uid="uid://dwnmdnmc7w18w" path="res://objects/ui_rain_timer.tscn" id="10_no1w7"]
 [ext_resource type="PackedScene" uid="uid://c7cibe708gsaw" path="res://objects/house.tscn" id="11_oxkdd"]
 [ext_resource type="PackedScene" uid="uid://dren837x70obv" path="res://objects/item.tscn" id="12_no1w7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_no1w7"]
+shader = ExtResource("1_e7f1u")
+shader_parameter/darken = 0.2999999932944
+shader_parameter/transition = 0.0
+shader_parameter/desaturation = 0.85999998077728
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yomkf"]
 size = Vector2(174, 127)
@@ -32,11 +39,12 @@ height = 116.0
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2035661894]
 z_index = -7
+material = SubResource("ShaderMaterial_no1w7")
 offset_left = -5884.0
 offset_top = -2807.0
 offset_right = 6087.0
 offset_bottom = 2456.0
-color = Color(0, 0.63529414, 0.9098039, 1)
+color = Color(0, 0.6999998, 1, 1)
 metadata/_edit_lock_ = true
 
 [node name="Bounds" type="Node2D" parent="." unique_id=1491388174 node_paths=PackedStringArray("player")]
