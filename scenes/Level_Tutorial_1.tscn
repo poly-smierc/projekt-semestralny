@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://dren837x70obv" path="res://objects/item.tscn" id="12_no1w7"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_no1w7"]
+resource_local_to_scene = true
 shader = ExtResource("1_e7f1u")
 shader_parameter/darken = 0.2999999932944
 shader_parameter/transition = 0.0
