@@ -38,6 +38,8 @@ height = 116.0
 
 [node name="LevelTutorial1" type="Node2D" unique_id=810206318]
 
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1073227444]
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2035661894]
 z_index = -7
 material = SubResource("ShaderMaterial_no1w7")
@@ -1045,17 +1047,19 @@ position = Vector2(45, -17)
 texture = ExtResource("4_i043a")
 metadata/_edit_lock_ = true
 
-[node name="RainConnector" type="Node" parent="." unique_id=107501034 node_paths=PackedStringArray("rain", "particles", "ui_rain_timer", "sky_shader_controller")]
+[node name="RainConnector" type="Node" parent="." unique_id=107501034 node_paths=PackedStringArray("rain", "particles", "ui_rain_timer", "sky_shader_controller", "canvas_modulate")]
 script = ExtResource("7_3haj1")
 rain = NodePath("../Rain")
 particles = NodePath("../GPUParticles2D")
 ui_rain_timer = NodePath("../CanvasLayer/UIRainTimer")
 sky_shader_controller = NodePath("../ColorRect/SkyShaderController")
+canvas_modulate = NodePath("../CanvasModulate")
 metadata/_custom_type_script = "uid://oepd7f2cwvhr"
 
 [node name="Rain" type="Timer" parent="." unique_id=203954612]
 autostart = true
 script = ExtResource("8_gefce")
+rain_times = [10, 10]
 start_with_rain = true
 metadata/_custom_type_script = "uid://b4ml6h3vqg6qe"
 
