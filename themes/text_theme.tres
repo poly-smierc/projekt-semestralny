@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://cptytffotucwi"]
+
+[ext_resource type="FontFile" uid="uid://2g0fxwtemkui" path="res://fonts/KiwiSoda.ttf" id="1_a5bfg"]
+
+[resource]
+default_font = ExtResource("1_a5bfg")

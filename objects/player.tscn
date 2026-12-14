@@ -71,7 +71,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gte3l"]
 size = Vector2(71, 132)
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=221005747 node_paths=PackedStringArray("coyote_timer", "jump_buffer_timer", "health", "camera")]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=221005747 node_paths=PackedStringArray("coyote_timer", "jump_buffer_timer", "health", "camera") groups=["player"]]
 script = ExtResource("1_ykyjo")
 coyote_timer = NodePath("CoyoteTime")
 jump_buffer_timer = NodePath("JumpBuffer")

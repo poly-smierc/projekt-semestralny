@@ -1,12 +1,22 @@
 [gd_scene format=3 uid="uid://c2ln3n5v2415x"]
 
 [ext_resource type="Script" uid="uid://jmpva4dhj3sj" path="res://scripts/gameplay_menu_gui.gd" id="1_6exgh"]
+[ext_resource type="Theme" uid="uid://cptytffotucwi" path="res://themes/text_theme.tres" id="2_ch1li"]
+[ext_resource type="FontFile" uid="uid://2g0fxwtemkui" path="res://fonts/KiwiSoda.ttf" id="2_wi5df"]
+
+[sub_resource type="Theme" id="Theme_3cf3d"]
+default_font = ExtResource("2_wi5df")
 
 [node name="Gameplay_GuI" type="CanvasLayer" unique_id=644125311]
 process_mode = 3
 script = ExtResource("1_6exgh")
 
+[node name="QuestsLabel" type="Label" parent="." unique_id=1848296414]
+offset_right = 40.0
+offset_bottom = 23.0
+
 [node name="PauseButton" type="Button" parent="." unique_id=572066824]
+visible = false
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -15,6 +25,7 @@ offset_top = 13.0
 offset_right = -15.0
 offset_bottom = 44.0
 grow_horizontal = 0
+theme = SubResource("Theme_3cf3d")
 text = "Pause"
 
 [node name="PauseMenu" type="Panel" parent="." unique_id=1649073775]
@@ -41,17 +52,20 @@ grow_vertical = 0
 
 [node name="ResumeButton" type="Button" parent="PauseMenu/VBoxContainer" unique_id=1482856820]
 layout_mode = 2
+theme = ExtResource("2_ch1li")
 text = "Resume"
 icon_alignment = 2
 vertical_icon_alignment = 0
 
 [node name="RetryButton" type="Button" parent="PauseMenu/VBoxContainer" unique_id=1115611128]
 layout_mode = 2
+theme = ExtResource("2_ch1li")
 text = "Retry"
 vertical_icon_alignment = 0
 
 [node name="ReturnButton" type="Button" parent="PauseMenu/VBoxContainer" unique_id=1188163839]
 layout_mode = 2
+theme = ExtResource("2_ch1li")
 text = "Return to Level 
 Select"
 vertical_icon_alignment = 0
@@ -77,6 +91,7 @@ offset_right = 65.0
 offset_bottom = -37.0
 grow_horizontal = 2
 grow_vertical = 0
+theme = ExtResource("2_ch1li")
 text = "Retrun to Level
 Select"
 
@@ -93,6 +108,7 @@ offset_right = 20.0
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_ch1li")
 theme_override_font_sizes/font_size = 64
 text = "You WON!"
 horizontal_alignment = 1
@@ -118,10 +134,12 @@ grow_vertical = 0
 
 [node name="RetryButton" type="Button" parent="LosePanel/VBoxContainer" unique_id=920582045]
 layout_mode = 2
+theme = ExtResource("2_ch1li")
 text = "Retry"
 
 [node name="ReturnButton" type="Button" parent="LosePanel/VBoxContainer" unique_id=973409554]
 layout_mode = 2
+theme = ExtResource("2_ch1li")
 text = "Retrun to Level
 Select"
 
@@ -138,13 +156,13 @@ offset_right = 20.0
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_ch1li")
 theme_override_font_sizes/font_size = 64
 text = "You lose"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="LevelSelect" type="Panel" parent="." unique_id=1224780498]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -164,6 +182,7 @@ offset_right = 27.5
 offset_bottom = -112.0
 grow_horizontal = 2
 grow_vertical = 0
+theme = ExtResource("2_ch1li")
 theme_override_font_sizes/font_size = 20
 text = "Return to main menu"
 
@@ -180,6 +199,7 @@ offset_right = -183.0
 offset_bottom = -256.0
 grow_horizontal = 2
 grow_vertical = 0
+theme = ExtResource("2_ch1li")
 theme_override_font_sizes/font_size = 30
 text = "LEVEL
 1"
@@ -197,6 +217,7 @@ offset_right = 46.5
 offset_bottom = -256.0
 grow_horizontal = 2
 grow_vertical = 0
+theme = ExtResource("2_ch1li")
 theme_override_font_sizes/font_size = 30
 text = "LEVEL
 2
@@ -215,6 +236,7 @@ offset_right = 276.0
 offset_bottom = -256.0
 grow_horizontal = 2
 grow_vertical = 0
+theme = ExtResource("2_ch1li")
 theme_override_font_sizes/font_size = 30
 text = "LEVEL
 3"

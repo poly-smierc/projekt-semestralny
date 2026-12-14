@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cfb0q224qur8i"]
+
+[ext_resource type="Texture2D" uid="uid://vi2nydw0fj1j" path="res://LevelArt/SugarCotton.png" id="1_7l6mj"]
+[ext_resource type="Script" uid="uid://bebxq4ypy2rya" path="res://scripts/item_data.gd" id="1_d8tc0"]
+
+[resource]
+script = ExtResource("1_d8tc0")
+profile_image = ExtResource("1_7l6mj")
+id = 1
+metadata/_custom_type_script = "uid://bebxq4ypy2rya"

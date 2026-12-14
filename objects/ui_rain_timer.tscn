@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dwnmdnmc7w18w"]
 
 [ext_resource type="Script" uid="uid://gnkt1cjo2h81" path="res://scripts/ui_rain_timer.gd" id="1_vyf5w"]
+[ext_resource type="Theme" uid="uid://cptytffotucwi" path="res://themes/text_theme.tres" id="2_kg0j6"]
 
 [node name="UIRainTimer" type="Control" unique_id=2071219677]
 layout_mode = 3
@@ -31,12 +32,14 @@ grow_vertical = 2
 
 [node name="RainState" type="Label" parent="Panel/VBoxContainer" unique_id=1821604593]
 layout_mode = 2
+theme = ExtResource("2_kg0j6")
 text = "OMAGA ITS RAINING RAIN!!!!"
 horizontal_alignment = 1
 uppercase = true
 
 [node name="TimeLeft" type="Label" parent="Panel/VBoxContainer" unique_id=2085353754]
 layout_mode = 2
+theme = ExtResource("2_kg0j6")
 theme_override_font_sizes/font_size = 64
 text = "00:00"
 horizontal_alignment = 1

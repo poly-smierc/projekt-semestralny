@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dren837x70obv"]
 
 [ext_resource type="Script" uid="uid://chcspfn32duai" path="res://scripts/item.gd" id="1_s8enn"]
+[ext_resource type="Resource" uid="uid://cfb0q224qur8i" path="res://resources/test_item_1.tres" id="2_e8v2r"]
 [ext_resource type="Texture2D" uid="uid://vi2nydw0fj1j" path="res://LevelArt/SugarCotton.png" id="2_nfg8c"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_j7ayq"]
@@ -8,6 +9,7 @@ radius = 17.029387
 
 [node name="Item" type="Area2D" unique_id=2138255242 groups=["Items"]]
 script = ExtResource("1_s8enn")
+data = ExtResource("2_e8v2r")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=511642159]
 position = Vector2(2, 4)
