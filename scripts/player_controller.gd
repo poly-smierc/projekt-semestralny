@@ -13,6 +13,7 @@ const SMOOTHING_MULTIPLIER = 0.05
 const MAX_SMOOTH = 50.0
 const IMPACT_DURATION = 0.15
 const SMOOTH_DIVIDER = 3
+const SMOOTH_VAL_THRESHOLD = 10
 
 # These must be oneshot timers
 @export var coyote_timer : Timer
@@ -71,13 +72,16 @@ func _lerp_camera_smoothing() -> void:
 		
 		
 # Purpose: Add some oomph when landing from a fall
-func _camera_floor_impact():
+func _camera_floor_impact() -> void:
 	if not camera:
 		return
 	
 	if camera.position_smoothing_speed != BASE_SMOOTHING:
 		var tween := create_tween()
-		var speed_vector := Vector2(0, camera.position_smoothing_speed/SMOOTH_DIVIDER)
+		var smooth_value := camera.position_smoothing_speed/SMOOTH_DIVIDER
+		if smooth_value>SMOOTH_VAL_THRESHOLD:
+			camera.reset_smoothing()
+		var speed_vector := Vector2(0, smooth_value)
 		tween.set_trans(Tween.TRANS_CIRC)
 		tween.set_ease(Tween.EASE_OUT)
 		tween.tween_property(camera, "offset", speed_vector, IMPACT_DURATION)

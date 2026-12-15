@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bvr4op8betauu"]
 
 [ext_resource type="Script" uid="uid://oh87q53b20l8" path="res://scripts/bounds.gd" id="1_acoje"]
+[ext_resource type="Shader" uid="uid://b5kdgouk1p0s3" path="res://shaders/sky.gdshader" id="1_e7f1u"]
+[ext_resource type="Script" uid="uid://cif3jymnq1nu4" path="res://scripts/sky_shader_controller.gd" id="2_ad3xr"]
 [ext_resource type="PackedScene" uid="uid://d1q6voajue5ry" path="res://objects/player.tscn" id="2_i043a"]
 [ext_resource type="Texture2D" uid="uid://djeth3x6j8phy" path="res://LevelArt/Fondant.png" id="3_1n1e5"]
 [ext_resource type="Texture2D" uid="uid://cbk47dmg34pbp" path="res://LevelArt/SwirlIceCream.png" id="4_i043a"]
@@ -13,6 +15,13 @@
 [ext_resource type="PackedScene" uid="uid://dwnmdnmc7w18w" path="res://objects/ui_rain_timer.tscn" id="10_no1w7"]
 [ext_resource type="PackedScene" uid="uid://c7cibe708gsaw" path="res://objects/house.tscn" id="11_oxkdd"]
 [ext_resource type="PackedScene" uid="uid://dren837x70obv" path="res://objects/item.tscn" id="12_no1w7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_no1w7"]
+resource_local_to_scene = true
+shader = ExtResource("1_e7f1u")
+shader_parameter/darken = 0.2999999932944
+shader_parameter/transition = 0.0
+shader_parameter/desaturation = 0.85999998077728
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yomkf"]
 size = Vector2(174, 127)
@@ -30,14 +39,20 @@ height = 116.0
 
 [node name="LevelTutorial1" type="Node2D" unique_id=810206318]
 
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1073227444]
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2035661894]
 z_index = -7
+material = SubResource("ShaderMaterial_no1w7")
 offset_left = -5884.0
 offset_top = -2807.0
 offset_right = 6087.0
 offset_bottom = 2456.0
-color = Color(0, 0.63529414, 0.9098039, 1)
+color = Color(0, 0.6999998, 1, 1)
 metadata/_edit_lock_ = true
+
+[node name="SkyShaderController" type="Node" parent="ColorRect" unique_id=1745125892]
+script = ExtResource("2_ad3xr")
 
 [node name="Bounds" type="Node2D" parent="." unique_id=1491388174 node_paths=PackedStringArray("player")]
 position = Vector2(-17, -54)
@@ -1033,16 +1048,19 @@ position = Vector2(45, -17)
 texture = ExtResource("4_i043a")
 metadata/_edit_lock_ = true
 
-[node name="RainConnector" type="Node" parent="." unique_id=107501034 node_paths=PackedStringArray("rain", "particles", "ui_rain_timer")]
+[node name="RainConnector" type="Node" parent="." unique_id=107501034 node_paths=PackedStringArray("rain", "particles", "ui_rain_timer", "sky_shader_controller", "canvas_modulate")]
 script = ExtResource("7_3haj1")
 rain = NodePath("../Rain")
 particles = NodePath("../GPUParticles2D")
 ui_rain_timer = NodePath("../CanvasLayer/UIRainTimer")
+sky_shader_controller = NodePath("../ColorRect/SkyShaderController")
+canvas_modulate = NodePath("../CanvasModulate")
 metadata/_custom_type_script = "uid://oepd7f2cwvhr"
 
 [node name="Rain" type="Timer" parent="." unique_id=203954612]
 autostart = true
 script = ExtResource("8_gefce")
+rain_times = [10, 10]
 start_with_rain = true
 metadata/_custom_type_script = "uid://b4ml6h3vqg6qe"
 

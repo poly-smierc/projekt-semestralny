@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d2jcrhe1ojl1g"]
+
+[ext_resource type="Shader" uid="uid://b5kdgouk1p0s3" path="res://shaders/sky.gdshader" id="1_aks4f"]
+
+[resource]
+resource_local_to_scene = true
+resource_name = "sky"
+shader = ExtResource("1_aks4f")
+shader_parameter/darken = 0.2999999932944
+shader_parameter/transition = 0.0
+shader_parameter/desaturation = 0.85999998077728
