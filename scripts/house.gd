@@ -11,21 +11,26 @@ var near_house : bool = false
 var repair_count : int = 0 
 var house_image : Sprite2D 
 var label : Label
-
+signal health_update(data)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	add_to_group("house")
 	house_image = $Sprite2D
 	label = $Label
+	_set_health_brackets()
+	for node : Item in nodes:
+		node.material_get.connect(materials_collected)
+func _set_health_brackets():
 	health = max_health
+	emit_signal("health_update",{"current_health":health,"max_health": max_health})
 	first_bracket = floor(max_health * .75)
 	second_bracket = floor(max_health * .5)
 	last_bracket = floor(max_health * .25)
-	for node : Item in nodes:
-		node.material_get.connect(materials_collected)
 	
 func take_damage(damage: int) -> void:
 	health -= damage
+	emit_signal("health_update",{"current_health":health,"max_health": max_health})
 	_visualize_damage()
 
 func _visualize_damage() -> void:
@@ -52,9 +57,10 @@ func _input(ev):
 			take_damage(25)
 		if Input.is_key_pressed(KEY_R) and near_house and house_image.visible and repair_count>0:
 			repair_count -= 1
-			take_damage(-25)
-			if repair_count <= 0:
-				label.text = "Fixed!"
+			max_health *=2
+			_set_health_brackets()
+			#if repair_count <= 0:
+			label.text = "Fixed!"
 
 func _on_body_entered(body: Node2D) -> void:
 	if repair_count > 0:

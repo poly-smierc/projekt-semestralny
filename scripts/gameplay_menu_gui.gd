@@ -9,6 +9,7 @@ extends CanvasLayer
 @onready var nodes : Array[Node] = get_tree().get_nodes_in_group("Items")
 @export var house: House 
 var item_dict: Dictionary = {}
+var house_health: String = ""
 enum UI_State {Gameplay,Pause,Win,Lose,LevelSelect}
 
 var current_state : UI_State = UI_State.Gameplay
@@ -21,6 +22,7 @@ func lose_triggered() -> void:
 
 func _ready() -> void:
 	assert(house,"House needs to be connected")
+	house.health_update.connect(house_health_update)
 	for node: Item in nodes:
 		node.material_get.connect(item_found)
 		if item_dict.has(node.data.id):
@@ -32,6 +34,12 @@ func _ready() -> void:
 	print_quest()
 	_close_windows()
 
+func house_health_update(data):
+	house_health = "\n\nHouse health: {current_health} / {max_health} \n".format(data)
+	print(data, house_health)
+	print_quest()
+
+
 func _process(delta: float) -> void:
 	if !Input.is_action_just_pressed("escape"):
 		return
@@ -42,8 +50,10 @@ func _process(delta: float) -> void:
 
 func print_quest():
 	var text = "Find items:\n" 
+	
 	for item in item_dict:
 		text+= "{2}: {0}/{1}".format(item_dict[item])
+	text += house_health
 	quest_label.text = text
 		
 func item_found(data):
