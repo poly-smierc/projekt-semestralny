@@ -11,7 +11,7 @@ var near_house : bool = false
 var repair_count : int = 0 
 var house_image : Sprite2D 
 var label : Label
-var item_dict: Dictionary = {}
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -23,10 +23,6 @@ func _ready() -> void:
 	last_bracket = floor(max_health * .25)
 	for node : Item in nodes:
 		node.material_get.connect(materials_collected)
-		if item_dict.has(node.data.id):
-			item_dict[node.data.id] += 1
-		else:
-			item_dict[node.data.id] = 1
 	
 func take_damage(damage: int) -> void:
 	health -= damage
@@ -45,7 +41,8 @@ func _visualize_damage() -> void:
 		house_image.visible = false
 		label.text = ""
 
-func materials_collected() -> void:
+func materials_collected(data) -> void:
+	#more logic goes here?
 	repair_count += 1
 	label.text="Repair available!"
 	
@@ -53,7 +50,6 @@ func _input(ev):
 	if ev is InputEventKey  and not ev.echo:
 		if Input.is_key_pressed(KEY_K):
 			take_damage(25)
-			print("damage_test")
 		if Input.is_key_pressed(KEY_R) and near_house and house_image.visible and repair_count>0:
 			repair_count -= 1
 			take_damage(-25)

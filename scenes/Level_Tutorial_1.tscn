@@ -1054,7 +1054,8 @@ emitting = false
 lifetime = 3.19
 visibility_rect = Rect2(-900, -500, 2500, 2000)
 
-[node name="Gameplay_Menu_GuI" parent="." unique_id=644125311 instance=ExtResource("10_e7f1u")]
+[node name="Gameplay_Menu_GuI" parent="." unique_id=644125311 node_paths=PackedStringArray("house") instance=ExtResource("10_e7f1u")]
+house = NodePath("../House")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=614613100]
 
@@ -1069,6 +1070,9 @@ position = Vector2(95, -32)
 
 [node name="Item2" parent="." unique_id=2098521468 instance=ExtResource("12_no1w7")]
 position = Vector2(-640, -207)
+
+[node name="Item4" parent="." unique_id=147349469 instance=ExtResource("12_no1w7")]
+position = Vector2(-738, -74)
 
 [node name="Item3" parent="." unique_id=1187083569 instance=ExtResource("12_no1w7")]
 position = Vector2(-637, -613)

@@ -5,3 +5,4 @@ extends Resource
 @export var stack : int = 10
 @export var profile_image : Texture
 @export var id : int
+@export var name: String

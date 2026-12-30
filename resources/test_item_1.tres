@@ -7,4 +7,5 @@
 script = ExtResource("1_d8tc0")
 profile_image = ExtResource("1_7l6mj")
 id = 1
+name = "temp_1"
 metadata/_custom_type_script = "uid://bebxq4ypy2rya"

@@ -5,7 +5,10 @@ extends CanvasLayer
 @onready var win_panel : Panel = $WinPanel
 @onready var lose_panel : Panel = $LosePanel
 @onready var level_panel : Panel = $LevelSelect
-
+@onready var quest_label : Label = $QuestsLabel
+@onready var nodes : Array[Node] = get_tree().get_nodes_in_group("Items")
+@export var house: House 
+var item_dict: Dictionary = {}
 enum UI_State {Gameplay,Pause,Win,Lose,LevelSelect}
 
 var current_state : UI_State = UI_State.Gameplay
@@ -17,6 +20,16 @@ func lose_triggered() -> void:
 	change_state(UI_State.Lose)
 
 func _ready() -> void:
+	assert(house,"House needs to be connected")
+	for node: Item in nodes:
+		node.material_get.connect(item_found)
+		if item_dict.has(node.data.id):
+			item_dict[node.data.id] = [item_dict[node.data.id][0],
+				item_dict[node.data.id][1]+1,
+				item_dict[node.data.id][2]]
+		else:
+			item_dict[node.data.id] = [0,1,node.data.name]
+	print_quest()
 	_close_windows()
 
 func _process(delta: float) -> void:
@@ -26,6 +39,22 @@ func _process(delta: float) -> void:
 		change_state(UI_State.Pause)
 	elif current_state==UI_State.Pause:
 		change_state(UI_State.Gameplay)
+
+func print_quest():
+	var text = "Find items:\n" 
+	for item in item_dict:
+		text+= "{2}: {0}/{1}".format(item_dict[item])
+	quest_label.text = text
+		
+func item_found(data):
+	if item_dict.has(data.id):
+		item_dict[data.id] = [item_dict[data.id][0]+1,
+			item_dict[data.id][1],
+			item_dict[data.id][2]]
+	#print(item_dict)
+	print_quest()
+	
+
 
 func change_state(new_state : UI_State) -> void:
 	_close_gui(current_state)
